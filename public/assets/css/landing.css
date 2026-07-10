@@ -1,0 +1,1011 @@
+/* ==========================================================================
+   LANDING.CSS - Landing Page Styles
+   Project: Lapak Pedagang Desa Pangkalan
+   Description: Styles for the public-facing landing page including hero,
+                stats, categories, merchants, slot grid, about, contact,
+                and footer sections with Islamic/village mosque aesthetic.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Smooth Scroll & General Section Spacing
+   -------------------------------------------------------------------------- */
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    padding: 4rem 0;
+    position: relative;
+}
+
+section:nth-child(even) {
+    background-color: var(--color-off-white);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin-bottom: 0.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+    margin-top: 0.5rem;
+    border-radius: var(--radius-pill);
+}
+
+.section-title-center::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-subtitle {
+    font-size: 1.05rem;
+    color: var(--color-gray);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+}
+
+.section-subtitle-center {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. Navbar Landing
+   -------------------------------------------------------------------------- */
+.navbar-landing {
+    background-color: transparent;
+    transition: all var(--transition-base);
+    padding: 1rem 0;
+    z-index: 1030;
+}
+
+.navbar-landing.scrolled {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.navbar-landing .navbar-brand {
+    color: var(--color-white);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.navbar-landing .navbar-brand .brand-accent {
+    color: var(--color-accent);
+}
+
+.navbar-landing .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: color var(--transition-fast);
+    position: relative;
+}
+
+.navbar-landing .nav-link:hover,
+.navbar-landing .nav-link.active {
+    color: var(--color-accent);
+}
+
+.navbar-landing .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-pill);
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('../../bg.png') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Premium overlay matching auth pages */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(217, 177, 85, 0.15), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(15, 139, 95, 0.2), transparent 60%),
+        linear-gradient(140deg, rgba(5, 52, 35, 0.8) 0%, rgba(15, 139, 95, 0.5) 45%, rgba(27, 77, 55, 0.8) 100%);
+    z-index: 1;
+}
+
+/* Fade to white at bottom */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--color-white));
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 800px;
+    padding: 3rem;
+    background: linear-gradient(135deg, rgba(245, 239, 225, 0.15), rgba(245, 239, 225, 0.05));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 239, 225, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(5, 28, 20, 0.3);
+}
+
+.hero-section h1 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff7dd;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+.hero-section h1 .text-gold {
+    color: var(--color-accent);
+}
+
+.hero-section .hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.hero-section .btn-hero-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-dark);
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    font-size: 1.05rem;
+    border-radius: var(--radius-pill);
+    transition: all var(--transition-base);
+    margin: 0.25rem;
+}
+
+.hero-section .btn-hero-primary:hover {
+    background-color: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(var(--color-accent-rgb), 0.4);
+}
+
+.hero-section .btn-hero-secondary {
+    background-color: transparent;
+    border: 2px solid var(--color-white);
+    color: var(--color-white);
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    font-size: 1.05rem;
+    border-radius: var(--radius-pill);
+    transition: all var(--transition-base);
+    margin: 0.25rem;
+}
+
+.hero-section .btn-hero-secondary:hover {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Islamic decorative element */
+.hero-decoration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(var(--color-accent-rgb), 0.1);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.3;
+}
+
+.hero-decoration::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    right: 10%;
+    bottom: 10%;
+    border: 1px solid rgba(var(--color-accent-rgb), 0.15);
+    border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Stats Counter Section
+   -------------------------------------------------------------------------- */
+.stats-section {
+    padding: 3rem 0;
+    background-color: var(--color-white);
+    position: relative;
+    z-index: 5;
+    margin-top: -2rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border-bottom: 4px solid transparent;
+    border-image: linear-gradient(90deg, var(--color-primary), var(--color-accent)) 1;
+    border-image-slice: 1;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl);
+}
+
+.stat-card .stat-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+    color: var(--color-white);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 20px rgba(26, 86, 50, 0.25);
+}
+
+.stat-card .stat-number {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: var(--color-gray);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Category Cards Grid
+   -------------------------------------------------------------------------- */
+.category-section {
+    padding: 5rem 0;
+}
+
+.category-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+    border: 1px solid var(--color-light-gray);
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary-light);
+}
+
+.category-card .category-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.15), rgba(26, 86, 50, 0.08));
+    color: var(--color-primary);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 1rem;
+    transition: all var(--transition-base);
+}
+
+.category-card:hover .category-icon {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+    color: var(--color-white);
+    transform: scale(1.1) rotate(-3deg);
+    box-shadow: 0 8px 20px rgba(26, 86, 50, 0.25);
+}
+
+.category-card .category-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--color-dark);
+    margin-bottom: 0.3rem;
+}
+
+.category-card .category-count {
+    font-size: 0.85rem;
+    color: var(--color-gray);
+}
+
+/* --------------------------------------------------------------------------
+   6. Merchant Cards
+   -------------------------------------------------------------------------- */
+.merchant-section {
+    padding: 5rem 0;
+}
+
+.merchant-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+    background: var(--color-white);
+    border: none;
+    height: 100%;
+}
+
+.merchant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.merchant-card .merchant-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.merchant-card .merchant-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.merchant-card:hover .merchant-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.merchant-card .merchant-img-wrapper .merchant-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.35em 0.85em;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--color-accent-light), var(--color-accent));
+    color: var(--color-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.merchant-card .merchant-body {
+    padding: 1.25rem;
+}
+
+.merchant-card .merchant-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 0.4rem;
+}
+
+.merchant-card .merchant-category {
+    font-size: 0.8rem;
+    color: var(--color-accent-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.5rem;
+}
+
+.merchant-card .merchant-description {
+    font-size: 0.9rem;
+    color: var(--color-gray);
+    margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.merchant-card .merchant-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--color-gray);
+}
+
+.merchant-card .merchant-meta i {
+    color: var(--color-primary);
+    margin-right: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Slot Grid (Color-Coded Status Blocks)
+   -------------------------------------------------------------------------- */
+.slot-section {
+    padding: 5rem 0;
+}
+
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.slot-block {
+    position: relative;
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.slot-block:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.slot-block .slot-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.slot-block .slot-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Available slot */
+.slot-block.slot-available {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-color: var(--slot-available);
+    color: #155724;
+}
+
+.slot-block.slot-available .slot-number {
+    color: var(--slot-available);
+}
+
+/* Occupied slot */
+.slot-block.slot-occupied {
+    background-color: rgba(220, 53, 69, 0.1);
+    border-color: var(--slot-occupied);
+    color: #721c24;
+}
+
+.slot-block.slot-occupied .slot-number {
+    color: var(--slot-occupied);
+}
+
+/* Reserved slot */
+.slot-block.slot-reserved {
+    background-color: rgba(255, 193, 7, 0.15);
+    border-color: var(--slot-reserved);
+    color: #856404;
+}
+
+.slot-block.slot-reserved .slot-number {
+    color: #b8860b;
+}
+
+/* Maintenance slot */
+.slot-block.slot-maintenance {
+    background-color: rgba(108, 117, 125, 0.1);
+    border-color: var(--slot-maintenance);
+    color: #3d4246;
+}
+
+.slot-block.slot-maintenance .slot-number {
+    color: var(--slot-maintenance);
+}
+
+/* Slot legend */
+.slot-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.slot-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-dark-gray);
+}
+
+.slot-legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. About Section
+   -------------------------------------------------------------------------- */
+.about-section {
+    padding: 5rem 0;
+    background-color: var(--color-white);
+}
+
+.about-section .about-image {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.about-section .about-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.about-section .about-image:hover img {
+    transform: scale(1.03);
+}
+
+.about-section .about-text p {
+    font-size: 1rem;
+    color: var(--color-dark-gray);
+    line-height: 1.8;
+}
+
+.about-features {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.about-features li {
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+    color: var(--color-dark-gray);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.about-features li i {
+    color: var(--color-primary);
+    font-size: 1rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9. Contact Section
+   -------------------------------------------------------------------------- */
+.contact-section {
+    padding: 5rem 0;
+    background-color: var(--color-off-white);
+}
+
+.contact-card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2rem;
+    height: 100%;
+    text-align: center;
+    transition: all var(--transition-base);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-card .contact-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+    color: var(--color-white);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 20px rgba(26, 86, 50, 0.2);
+}
+
+.contact-card h5 {
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+
+.contact-card p {
+    color: var(--color-gray);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.contact-card a {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.contact-card a:hover {
+    color: var(--color-accent-dark);
+}
+
+/* Contact form */
+.contact-form .form-control {
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-light-gray);
+    transition: all var(--transition-fast);
+}
+
+.contact-form .form-control:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--color-primary-rgb), 0.15);
+}
+
+.contact-form textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+    background-color: var(--color-primary-dark);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 3.5rem 0 0;
+    position: relative;
+}
+
+/* Decorative top border */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light), var(--color-accent));
+}
+
+.footer h5 {
+    color: var(--color-accent);
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+}
+
+.footer p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color var(--transition-fast);
+}
+
+.footer a:hover {
+    color: var(--color-accent);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.6rem;
+}
+
+.footer-links li a {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-links li a i {
+    font-size: 0.7rem;
+    color: var(--color-accent);
+}
+
+.footer-social {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-circle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all var(--transition-base);
+}
+
+.footer-social a:hover {
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.25rem 0;
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Islamic geometric decoration on footer */
+.footer-mosque-silhouette {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    opacity: 0.03;
+    font-size: 15rem;
+    color: var(--color-white);
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. Animations (Scroll Fade-In)
+   -------------------------------------------------------------------------- */
+
+/* Fade in from bottom */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fade in from left */
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Fade in from right */
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Simple fade in */
+.fade-in {
+    opacity: 0;
+    transition: opacity 0.6s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+}
+
+/* Staggered animation delays */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* --------------------------------------------------------------------------
+   12. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+
+/* Large desktop */
+@media (min-width: 1400px) {
+    .hero-section h1 {
+        font-size: 3.5rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 991.98px) {
+    section {
+        padding: 3rem 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-section .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .stat-card {
+        margin-bottom: 1rem;
+    }
+
+    .slot-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 767.98px) {
+    section {
+        padding: 2.5rem 0;
+    }
+
+    .hero-section {
+        min-height: 90vh;
+    }
+
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .hero-section .btn-hero-primary,
+    .hero-section .btn-hero-secondary {
+        display: block;
+        width: 100%;
+        margin: 0.3rem 0;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .stat-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .stat-card .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .slot-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.5rem;
+    }
+
+    .slot-block {
+        padding: 0.75rem 0.5rem;
+        min-height: 80px;
+    }
+
+    .slot-block .slot-number {
+        font-size: 1rem;
+    }
+
+    .slot-legend {
+        gap: 1rem;
+    }
+
+    .footer {
+        text-align: center;
+    }
+
+    .footer-links li a {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .section-title::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .merchant-card .merchant-img-wrapper {
+        height: 180px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 575.98px) {
+    .hero-section h1 {
+        font-size: 1.5rem;
+    }
+
+    .stat-card .stat-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .contact-card {
+        padding: 1.5rem;
+    }
+}

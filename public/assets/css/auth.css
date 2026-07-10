@@ -1,0 +1,566 @@
+/* ==========================================================================
+   AUTH.CSS - Login & Register Page Styles
+   Project: Lapak Pedagang Desa Pangkalan
+   Description: Premium glassmorphism with bg.png background
+   ========================================================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Sora:wght@300;400;500;600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   1. CSS Variables
+   -------------------------------------------------------------------------- */
+:root {
+    --emerald: #0f8b5f;
+    --emerald-deep: #0a5d41;
+    --emerald-night: #063626;
+    --gold: #d9b155;
+    --gold-light: #f7e5b4;
+    --cream: #f5efe1;
+    --glass-bg: rgba(245, 239, 225, 0.12);
+    --glass-border: rgba(245, 239, 225, 0.25);
+    --input-bg: rgba(7, 42, 30, 0.5);
+    --input-border: rgba(245, 239, 225, 0.2);
+    --shadow-heavy: rgba(5, 28, 20, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   2. Auth Page Background
+   -------------------------------------------------------------------------- */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Sora', sans-serif;
+    color: var(--cream);
+}
+
+/* Background image layer */
+.auth-page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('../../bg.png') no-repeat center center;
+    background-size: cover;
+    z-index: 0;
+}
+
+/* Dark overlay on top of bg.png */
+.auth-page::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 18% 18%, rgba(217, 177, 85, 0.15), transparent 55%),
+        radial-gradient(circle at 80% 15%, rgba(15, 139, 95, 0.25), transparent 60%),
+        radial-gradient(circle at 60% 85%, rgba(217, 177, 85, 0.1), transparent 65%),
+        linear-gradient(140deg, rgba(5, 52, 35, 0.85) 0%, rgba(15, 139, 95, 0.6) 45%, rgba(27, 77, 55, 0.85) 100%);
+    z-index: 1;
+}
+
+/* Everything inside sits above the overlays */
+.auth-page > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   3. Auth Card (Glassmorphism)
+   -------------------------------------------------------------------------- */
+.auth-card {
+    width: min(480px, 92vw);
+    padding: 36px 38px 30px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(245, 239, 225, 0.18), rgba(245, 239, 225, 0.06));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 24px 60px var(--shadow-heavy);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    margin: 2rem 0;
+}
+
+.auth-card:hover {
+    transform: translateY(-4px) scale(1.005);
+    box-shadow: 0 28px 70px rgba(5, 28, 20, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   4. Brand / Header
+   -------------------------------------------------------------------------- */
+.auth-brand {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.auth-brand .auth-logo-img {
+    width: 64px;
+    height: auto;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+.auth-brand .auth-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    margin: 0;
+    color: #fff7dd;
+    line-height: 1.2;
+}
+
+.auth-brand .auth-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: rgba(245, 239, 225, 0.8);
+    font-weight: 400;
+}
+
+.auth-brand .auth-crest-label {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: rgba(245, 239, 225, 0.7);
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   5. Form Inputs
+   -------------------------------------------------------------------------- */
+.auth-card label,
+.auth-card .form-label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgba(245, 239, 225, 0.8);
+    margin-bottom: 6px;
+}
+
+.auth-card .form-control,
+.auth-card .form-select,
+.auth-card textarea.form-control {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--cream);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-card .form-control::placeholder,
+.auth-card textarea.form-control::placeholder {
+    color: rgba(245, 239, 225, 0.5);
+}
+
+.auth-card .form-control:focus,
+.auth-card .form-select:focus,
+.auth-card textarea.form-control:focus {
+    border-color: rgba(217, 177, 85, 0.7);
+    box-shadow: 0 0 0 3px rgba(217, 177, 85, 0.2);
+    background: rgba(7, 42, 30, 0.6);
+}
+
+/* Input group styling */
+.auth-card .input-group {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.auth-card .input-group:focus-within {
+    border-color: rgba(217, 177, 85, 0.7);
+    box-shadow: 0 0 0 3px rgba(217, 177, 85, 0.2);
+    background: rgba(7, 42, 30, 0.6);
+}
+
+.auth-card .input-group .input-group-text {
+    background: transparent;
+    border: none;
+    color: rgba(245, 239, 225, 0.6);
+    padding: 0 0 0 14px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.auth-card .input-group .form-control {
+    border: none;
+    background: transparent;
+    padding: 13px 16px 13px 10px;
+    box-shadow: none !important;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.auth-card .input-group .form-control:focus {
+    box-shadow: none !important;
+    border: none;
+}
+
+.auth-card .input-group .btn {
+    background: transparent;
+    border: none;
+    color: rgba(245, 239, 225, 0.5);
+    padding: 0 14px;
+    transition: color 0.2s;
+    flex-shrink: 0;
+}
+
+.auth-card .input-group .btn:hover {
+    color: var(--gold);
+}
+
+/* Select arrow fix for dark background */
+.auth-card .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f5efe1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px 12px;
+    padding-right: 40px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.auth-card .form-select option {
+    background: #1a3a2a;
+    color: var(--cream);
+}
+
+/* --------------------------------------------------------------------------
+   6. Login Button (Gold-to-Green Gradient + Shine)
+   -------------------------------------------------------------------------- */
+.auth-login-btn {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1b3d2c;
+    background: linear-gradient(120deg, var(--gold-light), var(--gold), var(--emerald));
+    box-shadow: 0 10px 28px rgba(5, 28, 20, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    letter-spacing: 0.02em;
+}
+
+.auth-login-btn::after {
+    content: '';
+    position: absolute;
+    inset: -120% 0 0 -40%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: translateX(-60%);
+    transition: transform 0.8s ease;
+}
+
+.auth-login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(5, 28, 20, 0.5);
+    color: #1b3d2c;
+}
+
+.auth-login-btn:hover::after {
+    transform: translateX(80%);
+}
+
+.auth-login-btn:active {
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   7. Remember Me & Forgot Password
+   -------------------------------------------------------------------------- */
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.auth-options .form-check-label {
+    color: rgba(245, 239, 225, 0.75);
+    font-weight: 400;
+}
+
+.auth-options .form-check-input {
+    background-color: transparent;
+    border-color: rgba(245, 239, 225, 0.4);
+}
+
+.auth-options .form-check-input:checked {
+    background-color: var(--emerald);
+    border-color: var(--emerald);
+}
+
+.auth-options a {
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.auth-options a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   8. Footer & Divider
+   -------------------------------------------------------------------------- */
+.auth-footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(245, 239, 225, 0.6);
+}
+
+.auth-footer a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.auth-footer a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+.auth-divider-line {
+    border: none;
+    border-top: 1px solid rgba(245, 239, 225, 0.15);
+    margin: 18px 0 12px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Section headers (Register page)
+   -------------------------------------------------------------------------- */
+.auth-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 16px;
+}
+
+.auth-section-title .section-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--emerald));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. Bottom Banner
+   -------------------------------------------------------------------------- */
+.bottom-banner {
+    background: rgba(6, 54, 38, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(245, 239, 225, 0.1);
+    z-index: 10;
+}
+
+.bottom-banner .banner-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.bottom-banner .icon-circle {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
+    color: var(--emerald-night) !important;
+    font-size: 0.9rem;
+}
+
+.bottom-banner .feature-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--cream);
+}
+
+.bottom-banner .feature-desc {
+    font-size: 0.72rem;
+    color: rgba(245, 239, 225, 0.6);
+    line-height: 1.3;
+}
+
+.bottom-banner .copyright-text {
+    font-size: 0.78rem;
+    color: rgba(245, 239, 225, 0.6);
+}
+
+.bottom-banner .copyright-text strong {
+    color: rgba(245, 239, 225, 0.85);
+    font-weight: 500;
+}
+
+/* Back to Homepage - Floating button (top-left) */
+.auth-back-home {
+    position: fixed;
+    top: 24px;
+    left: 28px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px 10px 16px;
+    border-radius: 50px;
+    background: rgba(7, 42, 30, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(245, 239, 225, 0.15);
+    color: rgba(245, 239, 225, 0.8);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-family: 'Sora', sans-serif;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.auth-back-home i {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.auth-back-home:hover {
+    background: rgba(7, 42, 30, 0.85);
+    color: var(--gold-light);
+    border-color: rgba(217, 177, 85, 0.3);
+    transform: translateX(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.auth-back-home:hover i {
+    transform: translateX(-3px);
+}
+
+/* Back link inside card footer */
+.auth-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    color: rgba(245, 239, 225, 0.5);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+.auth-back-link:hover {
+    color: var(--gold);
+}
+
+/* Validation feedback */
+.auth-card .invalid-feedback {
+    color: #fca5a5;
+    font-size: 0.8rem;
+}
+
+/* Flash messages in auth */
+.auth-card .alert {
+    font-size: 0.85rem;
+    border-radius: 12px;
+    border: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .bottom-banner .banner-content {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+        padding: 12px 20px !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-card {
+        padding: 28px 22px 24px;
+        border-radius: 18px;
+        margin: 1rem 0;
+    }
+
+    .auth-brand {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .auth-brand .auth-logo-img {
+        width: 52px;
+    }
+
+    .auth-brand .auth-title {
+        font-size: 1.3rem;
+    }
+
+    .auth-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .auth-back-home {
+        display: none;
+    }
+
+    .top-right-decor {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .auth-card {
+        padding: 22px 16px 20px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   12. Animations
+   -------------------------------------------------------------------------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-card {
+    animation: fadeInUp 0.6s ease-out;
+}
